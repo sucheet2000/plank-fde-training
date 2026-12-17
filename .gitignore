@@ -10,3 +10,10 @@ coverage/
 *.log
 .vercel/
 .turbo/
+out/
+.pnp
+.pnp.*
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+.playwright-mcp/
