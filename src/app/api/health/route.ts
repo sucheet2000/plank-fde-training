@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { getConfig } from "@/src/lib/config";
+import { getConfig } from "@/lib/config";
 
 export async function GET(): Promise<Response> {
   await connection();
