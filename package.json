@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "eslint . && prettier --check . && next typegen && tsc --noEmit && next build"
+    "test": "vitest run",
+    "check": "eslint . && prettier --check . && next typegen && tsc --noEmit && vitest run && next build"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -16,7 +17,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
@@ -24,7 +25,9 @@
     "eslint-config-prettier": "^10.2.0",
     "prettier": "^3.10.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@10.33.0"
 }
