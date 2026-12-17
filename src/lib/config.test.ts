@@ -28,3 +28,25 @@ describe("getConfig", () => {
     expect(getConfig()).toEqual({ env: "development", commit: "local" });
   });
 });
+
+describe("env and commit exports", () => {
+  it("are read from Vercel when the module loads", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("VERCEL_GIT_COMMIT_SHA", "1ed958e71a5f30f19f17aac0f3a1aebef895e864");
+    vi.resetModules();
+
+    const { env, commit } = await import("./config");
+
+    expect({ env, commit }).toEqual({ env: "production", commit: "1ed958e" });
+  });
+
+  it("fall back to development and local", async () => {
+    vi.stubEnv("VERCEL_ENV", undefined);
+    vi.stubEnv("VERCEL_GIT_COMMIT_SHA", undefined);
+    vi.resetModules();
+
+    const { env, commit } = await import("./config");
+
+    expect({ env, commit }).toEqual({ env: "development", commit: "local" });
+  });
+});

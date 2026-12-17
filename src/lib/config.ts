@@ -9,3 +9,5 @@ export function getConfig(): AppConfig {
     commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "local",
   };
 }
+
+export const { env, commit } = getConfig();
