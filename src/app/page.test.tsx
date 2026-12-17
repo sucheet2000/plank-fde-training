@@ -44,6 +44,16 @@ describe("landing page", () => {
     expect(health).not.toContain("border-transparent");
   });
 
+  it("makes every link at least 44px tall on phones", () => {
+    const html = render();
+    const links = [...linksTo(html, "/settings"), ...linksTo(html, "/api/health")];
+
+    expect(links).toHaveLength(3);
+    for (const link of links) {
+      expect(link).toMatch(/class="[^"]*(?<![:\w-])h-11[\s"]/);
+    }
+  });
+
   it("has exactly one main heading", () => {
     expect(render().match(/<h1[\s>]/g)).toHaveLength(1);
   });
